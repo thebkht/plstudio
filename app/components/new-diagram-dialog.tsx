@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/app/lib/base-path";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -29,7 +30,7 @@ export function NewDiagramDialog({ isOpen, onOpenChange, workspace }: {
   const create = async (dialect: Dialect) => {
     setBusy(dialect);
     try {
-      const response = await fetch("/api/projects", {
+      const response = await fetch(withBase("/api/projects"), {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ ...(workspace ? { workspace } : {}), name: "Untitled Diagram", dialect }),

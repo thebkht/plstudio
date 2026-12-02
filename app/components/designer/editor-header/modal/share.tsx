@@ -28,6 +28,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { withBase } from "@/app/lib/base-path";
 
 export type ShareModalProps = {
   isOpen: boolean;
@@ -78,7 +79,7 @@ export function ShareModal({
       const query = workspaceSlug
         ? `?workspace=${encodeURIComponent(workspaceSlug)}`
         : "";
-      const response = await fetch(`/api/projects/${projectId}/share${query}`, {
+      const response = await fetch(withBase(`/api/projects/${projectId}/share${query}`), {
         method: "POST",
       });
       const body = (await response.json()) as { url?: string; error?: string };
@@ -114,7 +115,7 @@ export function ShareModal({
         throw new Error(
           result.error?.message || "Could not create workspace invitation.",
         );
-      const url = `${window.location.origin}/invite/${result.data.id}`;
+      const url = `${window.location.origin}${withBase("/invite/")}${result.data.id}`;
       setWorkspaceInviteLink(url);
       await copyText(url);
     } catch (error) {

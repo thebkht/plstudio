@@ -21,6 +21,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { withBase } from "@/app/lib/base-path";
 
 /* Equal-lightness hues, so no project's dot outweighs another's, keyed to the
    id: four diagrams all called "Untitled" are otherwise identical at a glance. */
@@ -33,7 +34,7 @@ export default function ProjectCard({ projectId, href, name, tableCount, updated
   const remove = async () => {
     setConfirming(false);
     const query = workspace ? `?workspace=${encodeURIComponent(workspace)}` : "";
-    const response = await fetch(`/api/projects/${projectId}${query}`, { method: "DELETE" });
+    const response = await fetch(withBase(`/api/projects/${projectId}${query}`), { method: "DELETE" });
     if (response.ok) router.refresh();
     else toast.error("This project could not be deleted.");
   };

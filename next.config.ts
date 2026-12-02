@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Serve under a sub-path (e.g. /plstudio) behind a reverse proxy. Build-time; empty means the root.
+  basePath: (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/, ""),
   reactStrictMode: true,
   // `pnpm dev` blocks /_next assets and the HMR socket for any origin but localhost,
   // so a phone or laptop on the LAN gets the HTML and a 403 for every script. Allow

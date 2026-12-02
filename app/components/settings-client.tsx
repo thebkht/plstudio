@@ -15,6 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { assignableRoles, canChangeMemberRole, type WorkspaceRole } from "@/app/lib/workspace";
+import { withBase } from "@/app/lib/base-path";
 
 type WorkspaceMember = { id: string; userId: string; role: string; user?: { name?: string; email?: string } };
 
@@ -43,7 +44,7 @@ export default function SettingsClient({ workspace, organizationId, organization
   const invite = async () => {
     const result = await (authClient.organization as any).inviteMember({ organizationId, email: email.trim(), role: "member" });
     if (result.data?.id) {
-      const url = `${window.location.origin}/invite/${result.data.id}`;
+      const url = `${window.location.origin}${withBase("/invite/")}${result.data.id}`;
       try {
         await navigator.clipboard.writeText(url);
         toast.success("Invitation link copied.");

@@ -27,10 +27,12 @@ services:
       args:
         # Build-time only: Next inlines it. Collab is on unless this is `off`.
         NEXT_PUBLIC_COLLAB: ${NEXT_PUBLIC_COLLAB:-}
+        NEXT_PUBLIC_BASE_PATH: ${NEXT_PUBLIC_BASE_PATH:-}
     env_file:
       - .env.local
     environment:
       DATA_DIR: /data
+      NEXT_PUBLIC_BASE_PATH: ${NEXT_PUBLIC_BASE_PATH:-}
       # Under mem_limit, with room left for the native heap (sockets, Yjs buffers).
       NODE_OPTIONS: --max-old-space-size=${WEB_HEAP_MB:-768}
     # Caps so a busy collab session cannot take every core from the host's own

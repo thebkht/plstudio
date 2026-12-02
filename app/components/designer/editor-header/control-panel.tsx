@@ -11,6 +11,7 @@ import type { CollabUser } from "@/app/lib/collab/useCollaborativeSchema";
 import { selfAlias } from "@/app/lib/collab/presence";
 import { useLayout, useSaveState, useSchema } from "@/app/hooks";
 import { Menu, Menubar, type MenuItem } from "../primitives";
+import { withBase } from "@/app/lib/base-path";
 
 export type ControlPanelProps = {
   /**
@@ -39,7 +40,7 @@ export function ControlPanel({
 
   return (
     <header className="appbar items-center">
-      <a className="appbar-brand" aria-label="PLStudio home" href="/">
+      <a className="appbar-brand" aria-label="PLStudio home" href={withBase("/")}>
         <BrandMark compact />
       </a>
       {/* One row, the macOS unified toolbar: the document's identity, then

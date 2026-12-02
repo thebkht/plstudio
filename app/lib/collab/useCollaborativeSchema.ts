@@ -7,6 +7,7 @@ import type { Schema } from "@/app/lib/schema";
 import { applySchemaToYDoc, createReadCache, isEmptyDoc, schemaFromYDoc, schemaRoot } from "./ydoc";
 import { aliasFor, createCursorStore, deviceId, peerColor, samePeers, type CollabUser, type CursorPoint, type Peer } from "./presence";
 import { createSyncStore, revisionFromStateless } from "./sync";
+import { withBase } from "@/app/lib/base-path";
 
 export type { CollabUser, Peer } from "./presence";
 export { peerColor } from "./presence";
@@ -25,7 +26,7 @@ export type CollabStatus = "local" | "connecting" | "connected" | "disconnected"
 /** On unless switched off at build time — static, so the server and client agree on the initial `status`. */
 const collabEnabled = process.env.NEXT_PUBLIC_COLLAB !== "off";
 /** Same origin as the page, on the path `server.ts` serves Hocuspocus from (`COLLAB_PATH`). */
-const collabUrl = () => `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/collab`;
+const collabUrl = () => `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}${withBase("/collab")}`;
 
 export function useCollaborativeSchema({
   projectId,
@@ -173,7 +174,7 @@ export function useCollaborativeSchema({
       // Minted per connection by a route that reuses the existing session helpers,
       // so authorization is never decided twice.
       token: async () => {
-        const response = await fetch(`/api/collab/token?${query}`);
+        const response = await fetch(withBase(`/api/collab/token?${query}`));
         if (!response.ok) throw new Error("Not authorized for this project");
         return ((await response.json()) as { token: string }).token;
       },

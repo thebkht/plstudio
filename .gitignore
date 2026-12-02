@@ -22,3 +22,5 @@ graphify-out/
 .DS_Store
 
 .playwright-mcp
+# nginx TLS material
+deploy/nginx/certs/

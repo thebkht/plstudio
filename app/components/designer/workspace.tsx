@@ -1,5 +1,6 @@
 "use client";
 
+import { withBase } from "@/app/lib/base-path";
 import { NewDiagramDialog } from "@/app/components/new-diagram-dialog";
 import { convertToOracle, convertToPostgres, dialectOf } from "@/app/lib/dialect";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -547,7 +548,7 @@ export default function Workspace({
         if (workspaceSlug) query.set("workspace", workspaceSlug);
         if (shareToken) query.set("shareToken", shareToken);
         const response = await fetch(
-          `/api/projects/${projectId}${query.toString() ? `?${query}` : ""}`,
+          withBase(`/api/projects/${projectId}${query.toString() ? `?${query}` : ""}`),
           {
             method: "PUT",
             headers: { "content-type": "application/json" },

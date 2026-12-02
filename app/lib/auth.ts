@@ -9,6 +9,7 @@ import { getDb } from "@/db";
 import { reassignProjectOwner } from "@/db/file-store";
 import * as schema from "@/db/schema";
 import { member } from "@/db/schema";
+import { withBase } from "@/app/lib/base-path";
 
 export const auth = betterAuth({
   database: drizzleAdapter(getDb(), { provider: "sqlite", schema }),
@@ -19,6 +20,7 @@ export const auth = betterAuth({
     // and the token never reaches a client. See app/lib/reset-tokens.ts.
     sendResetPassword: async ({ user, token }) => rememberResetToken(user.email, token),
   },
+  basePath: withBase("/api/auth"),
   rateLimit: { storage: "database" },
   baseURL: process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL,
   trustedOrigins: (request?: Request) => {

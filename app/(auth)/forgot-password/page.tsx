@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/card";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { withBase } from "@/app/lib/base-path";
 
 // `useSearchParams` needs a boundary above it, or prerendering the route fails.
 export default function ForgotPasswordPage() {
@@ -34,7 +35,7 @@ function ForgotPasswordForm() {
     if (password !== String(data.get("confirm"))) return setError("Passwords do not match");
     setError("");
     setPending(true);
-    const response = await fetch("/api/account/reset-password", {
+    const response = await fetch(withBase("/api/account/reset-password"), {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ email: String(data.get("email")), password }),

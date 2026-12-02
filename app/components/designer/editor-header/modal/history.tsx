@@ -17,6 +17,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { highlightSql } from "../../highlight";
 import type { MigrationBaseline } from "./export";
+import { withBase } from "@/app/lib/base-path";
 
 const when = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
 
@@ -66,7 +67,7 @@ export function HistoryModal({
     const query = new URLSearchParams();
     if (workspaceSlug) query.set("workspace", workspaceSlug);
     if (shareToken) query.set("shareToken", shareToken);
-    return `/api/projects/${encodeURIComponent(projectId)}/versions${path}${query.size ? `?${query}` : ""}`;
+    return withBase(`/api/projects/${encodeURIComponent(projectId)}/versions${path}${query.size ? `?${query}` : ""}`);
   };
 
   const load = async () => {

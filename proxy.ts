@@ -12,7 +12,10 @@ const PUBLIC_PREFIXES = ["/login", "/signup", "/forgot-password", "/invite", "/s
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   if (getSessionCookie(request) || PUBLIC_PREFIXES.some((prefix) => pathname.startsWith(prefix))) return NextResponse.next();
-  const login = new URL("/login", request.url);
+  // `nextUrl` keeps the basePath, so a plain `new URL("/login", …)` would drop it.
+  const login = request.nextUrl.clone();
+  login.pathname = "/login";
+  login.search = "";
   // Same param the login page reads on success; relative-only so the redirect cannot be pointed off-site.
   login.searchParams.set("redirect", `${pathname}${search}`);
   return NextResponse.redirect(login);

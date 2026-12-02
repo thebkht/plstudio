@@ -19,6 +19,11 @@ COPY . .
 ARG NEXT_PUBLIC_COLLAB
 ENV NEXT_PUBLIC_COLLAB=$NEXT_PUBLIC_COLLAB
 
+# Sub-path the app is served under, e.g. /plstudio (empty = root). Build-time for Next;
+# docker-compose also passes it at runtime, which server.ts reads for the collab path.
+ARG NEXT_PUBLIC_BASE_PATH
+ENV NEXT_PUBLIC_BASE_PATH=$NEXT_PUBLIC_BASE_PATH
+
 # Auth opens its SQLite file at module load, so the build would otherwise create
 # an auth.db inside the image; point it at a throwaway path. The secret is a
 # deliberate placeholder — the real one arrives at runtime via env_file, and

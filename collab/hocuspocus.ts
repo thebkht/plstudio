@@ -8,9 +8,10 @@ import { readProject, readYDoc, updateProject, withProjectLock, writeYDoc } from
 import { projectIdFrom, verifyCollabToken } from "@/app/lib/collab/token";
 import { migrateLegacyDocumentation, schemaFromYDoc } from "@/app/lib/collab/ydoc";
 import { SCHEMA_FORMAT_VERSION, type Schema } from "@/app/lib/schema";
+import { withBase } from "@/app/lib/base-path";
 
 /** Same-origin path the browser connects to; see `collabUrl()` in `useCollaborativeSchema`. */
-export const COLLAB_PATH = "/collab";
+export const COLLAB_PATH = withBase("/collab");
 
 type UpgradeHandler = (req: IncomingMessage, socket: Duplex, head: Buffer) => unknown;
 
